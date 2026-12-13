@@ -1,0 +1,535 @@
+{
+  "generated_by": "bench/bench.py",
+  "note": "Simulation results from real volcano.core runs only. Means over the recorded seeds; see SPEC.md Section 11.",
+  "policies": [
+    "steady",
+    "volcano",
+    "sealed",
+    "no_ash"
+  ],
+  "results": {
+    "no_ash": {
+      "accumulating": {
+        "mean": {
+          "ash_integral": 0.0,
+          "eruptions": 0.0,
+          "jobs_in": 2569.8,
+          "lava_writes": 219.4,
+          "max_pressure": 0.9694093772065953,
+          "mean_latency": 9.208325356057333,
+          "p95_latency": 12.0,
+          "peak_downstream_rate": 10.000000000000004,
+          "stored_volume": 98.80903094151026,
+          "volume_completed": 2803.0436104048667,
+          "volume_in": 3587.15264134638,
+          "volume_lost": 0.0,
+          "volume_vented": 685.3
+        },
+        "runs": 5,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      },
+      "chronic": {
+        "mean": {
+          "ash_integral": 0.0,
+          "eruptions": 7.8,
+          "jobs_in": 3183.2,
+          "lava_writes": 247.2,
+          "max_pressure": 1.1349702332835734,
+          "mean_latency": 8.939849912148691,
+          "p95_latency": 13.0,
+          "peak_downstream_rate": 64.6266247372831,
+          "stored_volume": 103.43708060436529,
+          "volume_completed": 3185.578882736801,
+          "volume_in": 4507.681618460932,
+          "volume_lost": 231.36565511976215,
+          "volume_vented": 987.3
+        },
+        "runs": 5,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      },
+      "pulsing": {
+        "mean": {
+          "ash_integral": 0.0,
+          "eruptions": 0.0,
+          "jobs_in": 1983.4,
+          "lava_writes": 45.6,
+          "max_pressure": 0.8733357446200836,
+          "mean_latency": 4.441781867308062,
+          "p95_latency": 9.2,
+          "peak_downstream_rate": 10.000000000000002,
+          "stored_volume": 4.3698378249246164e-14,
+          "volume_completed": 2685.741812720734,
+          "volume_in": 2699.541812720733,
+          "volume_lost": 0.0,
+          "volume_vented": 13.8
+        },
+        "runs": 5,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      },
+      "steady": {
+        "mean": {
+          "ash_integral": 0.0,
+          "eruptions": 0.0,
+          "jobs_in": 2071.0,
+          "lava_writes": 0.0,
+          "max_pressure": 0.10559862791747385,
+          "mean_latency": 1.0322416314573584,
+          "p95_latency": 1.0,
+          "peak_downstream_rate": 10.000000000000004,
+          "stored_volume": 0.12236460592989111,
+          "volume_completed": 2841.7589934211205,
+          "volume_in": 2841.881358027051,
+          "volume_lost": 0.0,
+          "volume_vented": 0.0
+        },
+        "runs": 5,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      },
+      "surge": {
+        "mean": {
+          "ash_integral": 0.0,
+          "eruptions": 2.8,
+          "jobs_in": 2043.2,
+          "lava_writes": 18.0,
+          "max_pressure": 1.239350521921568,
+          "mean_latency": 1.9125034236702632,
+          "p95_latency": 6.2,
+          "peak_downstream_rate": 70.64938518385564,
+          "stored_volume": 1.5276668818842153e-14,
+          "volume_completed": 2656.813243900111,
+          "volume_in": 2795.9984505442635,
+          "volume_lost": 88.58520664415292,
+          "volume_vented": 50.6
+        },
+        "runs": 5,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      }
+    },
+    "sealed": {
+      "accumulating": {
+        "mean": {
+          "ash_integral": 79.24545400237143,
+          "eruptions": 15.6,
+          "jobs_in": 2569.8,
+          "lava_writes": 152.8,
+          "max_pressure": 1.1058792232676828,
+          "mean_latency": 6.503831673439997,
+          "p95_latency": 10.8,
+          "peak_downstream_rate": 64.29042805914794,
+          "stored_volume": 88.02824066409167,
+          "volume_completed": 3028.7119805090997,
+          "volume_in": 3587.15264134638,
+          "volume_lost": 470.4124201731871,
+          "volume_vented": 0.0
+        },
+        "runs": 5,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      },
+      "chronic": {
+        "mean": {
+          "ash_integral": 127.25077962144906,
+          "eruptions": 31.2,
+          "jobs_in": 3183.2,
+          "lava_writes": 192.2,
+          "max_pressure": 1.1357719438086258,
+          "mean_latency": 6.117051545600657,
+          "p95_latency": 9.0,
+          "peak_downstream_rate": 65.75828651321599,
+          "stored_volume": 87.68372697227436,
+          "volume_completed": 3466.570795786533,
+          "volume_in": 4507.681618460932,
+          "volume_lost": 953.4270957021229,
+          "volume_vented": 0.0
+        },
+        "runs": 5,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      },
+      "pulsing": {
+        "mean": {
+          "ash_integral": 0.0,
+          "eruptions": 0.0,
+          "jobs_in": 1983.4,
+          "lava_writes": 51.6,
+          "max_pressure": 0.878591715313641,
+          "mean_latency": 4.633354716970472,
+          "p95_latency": 10.0,
+          "peak_downstream_rate": 10.000000000000002,
+          "stored_volume": 8.846257060213247e-14,
+          "volume_completed": 2699.541812720733,
+          "volume_in": 2699.541812720733,
+          "volume_lost": 0.0,
+          "volume_vented": 0.0
+        },
+        "runs": 5,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      },
+      "steady": {
+        "mean": {
+          "ash_integral": 0.0,
+          "eruptions": 0.0,
+          "jobs_in": 2071.0,
+          "lava_writes": 0.0,
+          "max_pressure": 0.10559862791747385,
+          "mean_latency": 1.0322416314573584,
+          "p95_latency": 1.0,
+          "peak_downstream_rate": 10.000000000000004,
+          "stored_volume": 0.12236460592989111,
+          "volume_completed": 2841.7589934211205,
+          "volume_in": 2841.881358027051,
+          "volume_lost": 0.0,
+          "volume_vented": 0.0
+        },
+        "runs": 5,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      },
+      "surge": {
+        "mean": {
+          "ash_integral": 19.10793496545369,
+          "eruptions": 4.0,
+          "jobs_in": 2043.2,
+          "lava_writes": 83.0,
+          "max_pressure": 1.1780569803289427,
+          "mean_latency": 4.497877943430486,
+          "p95_latency": 12.4,
+          "peak_downstream_rate": 68.60371891750762,
+          "stored_volume": 3.4461322684364856e-14,
+          "volume_completed": 2669.173474492813,
+          "volume_in": 2795.9984505442635,
+          "volume_lost": 126.82497605144947,
+          "volume_vented": 0.0
+        },
+        "runs": 5,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      }
+    },
+    "steady": {
+      "accumulating": {
+        "mean": {
+          "ash_integral": 0.0,
+          "eruptions": 0.0,
+          "jobs_in": 2569.8,
+          "lava_writes": 0.0,
+          "max_pressure": 1.293860553718806,
+          "mean_latency": 11.097069213591684,
+          "p95_latency": 15.0,
+          "peak_downstream_rate": 10.000000000000004,
+          "stored_volume": 140.00000000000003,
+          "volume_completed": 2999.1103115597775,
+          "volume_in": 3587.15264134638,
+          "volume_lost": 0.0,
+          "volume_vented": 448.04232978659945
+        },
+        "runs": 5,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      },
+      "chronic": {
+        "mean": {
+          "ash_integral": 0.0,
+          "eruptions": 0.0,
+          "jobs_in": 3183.2,
+          "lava_writes": 0.0,
+          "max_pressure": 1.3103233170253854,
+          "mean_latency": 13.998049284080077,
+          "p95_latency": 15.0,
+          "peak_downstream_rate": 10.000000000000004,
+          "stored_volume": 140.00000000000006,
+          "volume_completed": 2999.9999999999877,
+          "volume_in": 4507.681618460932,
+          "volume_lost": 0.0,
+          "volume_vented": 1367.6816184609434
+        },
+        "runs": 5,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      },
+      "pulsing": {
+        "mean": {
+          "ash_integral": 0.0,
+          "eruptions": 0.0,
+          "jobs_in": 1983.4,
+          "lava_writes": 0.0,
+          "max_pressure": 0.8753780748797553,
+          "mean_latency": 4.287545446334212,
+          "p95_latency": 9.2,
+          "peak_downstream_rate": 10.000000000000004,
+          "stored_volume": 6.501466032204917e-14,
+          "volume_completed": 2699.5418127207317,
+          "volume_in": 2699.541812720733,
+          "volume_lost": 0.0,
+          "volume_vented": 0.0
+        },
+        "runs": 5,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      },
+      "steady": {
+        "mean": {
+          "ash_integral": 0.0,
+          "eruptions": 0.0,
+          "jobs_in": 2071.0,
+          "lava_writes": 0.0,
+          "max_pressure": 0.10559862791747385,
+          "mean_latency": 1.0322416314573584,
+          "p95_latency": 1.0,
+          "peak_downstream_rate": 10.000000000000004,
+          "stored_volume": 0.12236460592989111,
+          "volume_completed": 2841.7589934211205,
+          "volume_in": 2841.881358027051,
+          "volume_lost": 0.0,
+          "volume_vented": 0.0
+        },
+        "runs": 5,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      },
+      "surge": {
+        "mean": {
+          "ash_integral": 0.0,
+          "eruptions": 0.0,
+          "jobs_in": 2043.2,
+          "lava_writes": 0.0,
+          "max_pressure": 1.4310753958401556,
+          "mean_latency": 3.76207003117568,
+          "p95_latency": 15.0,
+          "peak_downstream_rate": 10.000000000000004,
+          "stored_volume": 2.8670399387920044e-13,
+          "volume_completed": 2579.9540664174438,
+          "volume_in": 2795.9984505442635,
+          "volume_lost": 0.0,
+          "volume_vented": 216.04438412682015
+        },
+        "runs": 5,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      }
+    },
+    "volcano": {
+      "accumulating": {
+        "mean": {
+          "ash_integral": 0.0,
+          "eruptions": 0.0,
+          "jobs_in": 2569.8,
+          "lava_writes": 219.4,
+          "max_pressure": 0.9694093772065953,
+          "mean_latency": 9.208325356057333,
+          "p95_latency": 12.0,
+          "peak_downstream_rate": 10.000000000000004,
+          "stored_volume": 98.80903094151026,
+          "volume_completed": 2803.0436104048667,
+          "volume_in": 3587.15264134638,
+          "volume_lost": 0.0,
+          "volume_vented": 685.3
+        },
+        "runs": 5,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      },
+      "chronic": {
+        "mean": {
+          "ash_integral": 106.57452140137661,
+          "eruptions": 20.4,
+          "jobs_in": 3183.2,
+          "lava_writes": 223.8,
+          "max_pressure": 1.1341236951380569,
+          "mean_latency": 7.982590885275796,
+          "p95_latency": 11.8,
+          "peak_downstream_rate": 63.94756873117636,
+          "stored_volume": 85.61589780219654,
+          "volume_completed": 2988.8175721655284,
+          "volume_in": 4507.681618460932,
+          "volume_lost": 609.4481484932089,
+          "volume_vented": 823.8
+        },
+        "runs": 5,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      },
+      "pulsing": {
+        "mean": {
+          "ash_integral": 0.0,
+          "eruptions": 0.0,
+          "jobs_in": 1983.4,
+          "lava_writes": 45.6,
+          "max_pressure": 0.8733357446200836,
+          "mean_latency": 4.441781867308062,
+          "p95_latency": 9.2,
+          "peak_downstream_rate": 10.000000000000002,
+          "stored_volume": 4.3698378249246164e-14,
+          "volume_completed": 2685.741812720734,
+          "volume_in": 2699.541812720733,
+          "volume_lost": 0.0,
+          "volume_vented": 13.8
+        },
+        "runs": 5,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      },
+      "steady": {
+        "mean": {
+          "ash_integral": 0.0,
+          "eruptions": 0.0,
+          "jobs_in": 2071.0,
+          "lava_writes": 0.0,
+          "max_pressure": 0.10559862791747385,
+          "mean_latency": 1.0322416314573584,
+          "p95_latency": 1.0,
+          "peak_downstream_rate": 10.000000000000004,
+          "stored_volume": 0.12236460592989111,
+          "volume_completed": 2841.7589934211205,
+          "volume_in": 2841.881358027051,
+          "volume_lost": 0.0,
+          "volume_vented": 0.0
+        },
+        "runs": 5,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      },
+      "surge": {
+        "mean": {
+          "ash_integral": 17.363213644670896,
+          "eruptions": 3.0,
+          "jobs_in": 2043.2,
+          "lava_writes": 78.4,
+          "max_pressure": 1.21732471650038,
+          "mean_latency": 4.2353758051977355,
+          "p95_latency": 13.6,
+          "peak_downstream_rate": 68.7644282488176,
+          "stored_volume": 4.156675004196586e-14,
+          "volume_completed": 2608.0502136573223,
+          "volume_in": 2795.9984505442635,
+          "volume_lost": 94.84823688693956,
+          "volume_vented": 93.1
+        },
+        "runs": 5,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      }
+    }
+  },
+  "scenarios": [
+    "steady",
+    "accumulating",
+    "surge",
+    "pulsing",
+    "chronic"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "ticks": 300
+}

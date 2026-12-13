@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+"""Volcano Protocol CLI — simulation / research toy (see SPEC.md).
+
+Usage:
+    volcano demo [--policy P] [--scenario S] [--seed N]
+    volcano sim  [--policy P] [--scenario S] [--seed N]
+    volcano bench
+
+demo   short summary of one real run (default: volcano / accumulating)
+sim    full scalar summary of one run_scenario result
+bench  full policy x scenario matrix; writes bench/results.json
+
+Exit codes: 0 ok, 2 usage error or refusal (core unavailable — nothing
+is fabricated), 1 run error.
+"""
+
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+# Contract names, used to validate arguments even before the core is
+# importable; when the core is present its own lists win.
+FALLBACK_POLICIES = ("steady", "volcano", "sealed", "no_ash")
+FALLBACK_SCENARIOS = ("steady", "accumulating", "surge", "pulsing", "chronic")
+
+USAGE = """usage: volcano demo|bench|sim [--policy P] [--scenario S] [--seed N]
+
+  demo   short summary of one real simulation run
+  sim    scalar summary of one run_scenario result
+  bench  all policies x scenarios, >=5 seeds, writes bench/results.json
+         (takes no --policy/--scenario/--seed; the matrix is always full)
+
+exit codes: 0 ok, 2 usage error or refusal, 1 error"""
+
+SCALAR_KEYS = (
+    "policy", "scenario", "seed", "jobs_in", "volume_in",
+    "volume_completed", "volume_lost", "volume_vented", "eruptions",
+    "peak_downstream_rate", "mean_latency", "p95_latency",
+    "max_pressure", "ash_integral", "lava_writes", "stored_volume",
+)
+
+
+def load_core():
+    try:
+        from volcano import core
+    except Exception:
+        return None
+    for attr in ("run_scenario", "POLICIES", "SCENARIOS"):
+        if not hasattr(core, attr):
+            return None
+    return core
+
+
+def _refuse(what):
+    print(
+        "refusing to %s: volcano.core is not available, so there is no "
+        "real simulation run to report. Nothing fabricated." % what,
+        file=sys.stderr,
+    )
+    return 2
+
+
+def _fmt(value):
+    if isinstance(value, float):
+        return "%.3f" % value
+    return str(value)
+
+
+def _print_demo(result):
+    print(
+        "Volcano Protocol demo (simulation): policy=%s scenario=%s seed=%s"
+        % (result.get("policy"), result.get("scenario"), result.get("seed"))
+    )
+    print(
+        "  volume in %.1f -> completed %.1f, lost %.1f, vented %.1f, "
+        "still stored %.1f"
+        % (
+            result.get("volume_in", 0.0),
+            result.get("volume_completed", 0.0),
+            result.get("volume_lost", 0.0),
+            result.get("volume_vented", 0.0),
+            result.get("stored_volume", 0.0),
+        )
+    )
+    print(
+        "  eruptions %s, peak downstream rate %s, max pressure %s, "
+        "ash integral %s, lava writes %s"
+        % (
+            result.get("eruptions"),
+            _fmt(result.get("peak_downstream_rate", 0.0)),
+            _fmt(result.get("max_pressure", 0.0)),
+            _fmt(result.get("ash_integral", 0.0)),
+            result.get("lava_writes"),
+        )
+    )
+    print(
+        "  latency mean %s ticks, p95 %s ticks"
+        % (
+            _fmt(result.get("mean_latency", 0.0)),
+            _fmt(result.get("p95_latency", 0.0)),
+        )
+    )
+
+
+def _print_sim(result):
+    for key in SCALAR_KEYS:
+        if key in result:
+            print("%s: %s" % (key, _fmt(result[key])))
+    for key in ("series_pressure", "series_downstream"):
+        series = result.get(key)
+        if isinstance(series, list):
+            peak = max(series) if series else 0.0
+            print("%s: [%d ticks, max=%s]" % (key, len(series), _fmt(peak)))
+
+
+def _parse_run_args(argv, defaults):
+    """Parse --policy/--scenario/--seed. Returns (opts, error_code)."""
+    opts = dict(defaults)
+    i = 0
+    while i < len(argv):
+        arg = argv[i]
+        if arg in ("--policy", "--scenario", "--seed"):
+            if i + 1 >= len(argv):
+                print("error: %s needs a value\n%s" % (arg, USAGE),
+                      file=sys.stderr)
+                return None, 2
+            opts[arg[2:]] = argv[i + 1]
+            i += 2
+        elif arg.startswith("--policy="):
+            opts["policy"] = arg.split("=", 1)[1]
+            i += 1
+        elif arg.startswith("--scenario="):
+            opts["scenario"] = arg.split("=", 1)[1]
+            i += 1
+        elif arg.startswith("--seed="):
+            opts["seed"] = arg.split("=", 1)[1]
+            i += 1
+        else:
+            print("error: unknown argument %r\n%s" % (arg, USAGE),
+                  file=sys.stderr)
+            return None, 2
+    try:
+        opts["seed"] = int(opts["seed"])
+    except (TypeError, ValueError):
+        print("error: --seed must be an integer\n%s" % USAGE, file=sys.stderr)
+        return None, 2
+    return opts, 0
+
+
+def _run_one(command, argv, defaults):
+    opts, code = _parse_run_args(argv, defaults)
+    if opts is None:
+        return code
+    core = load_core()
+    policies = tuple(core.POLICIES) if core else FALLBACK_POLICIES
+    scenarios = tuple(core.SCENARIOS) if core else FALLBACK_SCENARIOS
+    if opts["policy"] not in policies:
+        print(
+            "error: unknown policy %r (choose from %s)\n%s"
+            % (opts["policy"], ", ".join(policies), USAGE),
+            file=sys.stderr,
+        )
+        return 2
+    if opts["scenario"] not in scenarios:
+        print(
+            "error: unknown scenario %r (choose from %s)\n%s"
+            % (opts["scenario"], ", ".join(scenarios), USAGE),
+            file=sys.stderr,
+        )
+        return 2
+    if core is None:
+        return _refuse("run %s" % command)
+    try:
+        result = core.run_scenario(
+            opts["policy"], opts["scenario"], seed=opts["seed"]
+        )
+    except ValueError as exc:
+        print("error: %s\n%s" % (exc, USAGE), file=sys.stderr)
+        return 2
+    except Exception as exc:
+        print("error: simulation run failed: %s" % exc, file=sys.stderr)
+        return 1
+    if command == "demo":
+        _print_demo(result)
+    else:
+        _print_sim(result)
+    return 0
+
+
+def _run_bench(argv):
+    if argv:
+        print(
+            "error: bench takes no arguments (it always runs the full "
+            "policy x scenario matrix)\n%s" % USAGE,
+            file=sys.stderr,
+        )
+        return 2
+    # Delegate to bench/bench.py so there is exactly one benchmark
+    # implementation, including its refusal-without-core behaviour.
+    bench_path = os.path.join(ROOT, "bench", "bench.py")
+    if not os.path.exists(bench_path):
+        print("error: bench/bench.py not found", file=sys.stderr)
+        return 1
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("volcano_bench", bench_path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.main([])
+
+
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if not argv:
+        print(USAGE, file=sys.stderr)
+        return 2
+    command, rest = argv[0], argv[1:]
+    if command in ("-h", "--help", "help"):
+        print(USAGE)
+        return 0
+    if command == "demo":
+        return _run_one(
+            "demo", rest,
+            {"policy": "volcano", "scenario": "accumulating", "seed": 42},
+        )
+    if command == "sim":
+        return _run_one(
+            "sim", rest,
+            {"policy": "volcano", "scenario": "steady", "seed": 42},
+        )
+    if command == "bench":
+        return _run_bench(rest)
+    print("error: unknown command %r\n%s" % (command, USAGE), file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

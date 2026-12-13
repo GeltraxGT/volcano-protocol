@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volcano Protocol — in-browser simulation</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Volcano Protocol</h1>
+  <p class="label" id="simulation-label">In-browser simulation — a miniature model of the contract rules, not byte-identical to the Python core. No real work is processed.</p>
+</header>
+
+<div id="loading" role="status" aria-live="polite">Loading simulation…</div>
+
+<main id="app" hidden>
+  <section class="controls" aria-label="Simulation controls">
+    <fieldset>
+      <legend>Policy (same seeded inflow)</legend>
+      <label><input type="radio" name="policy" id="policy-volcano" value="volcano" checked> Volcano (chamber, vents, eruption)</label>
+      <label><input type="radio" name="policy" id="policy-steady" value="steady"> Steady backpressure</label>
+    </fieldset>
+    <label for="scenario">Scenario
+      <select id="scenario">
+        <option value="steady">steady — inflow ≈ drain</option>
+        <option value="accumulating" selected>accumulating — inflow above drain, growing</option>
+        <option value="surge">surge — brief large burst</option>
+        <option value="pulsing">pulsing — periodic bursts</option>
+        <option value="chronic">chronic — inflow well above drain</option>
+      </select>
+    </label>
+    <label for="seed">Seed <input id="seed" type="number" value="42" min="0" max="999999"></label>
+    <div class="buttons">
+      <button id="play-pause" type="button" aria-pressed="false">Play</button>
+      <button id="step" type="button">Step</button>
+      <button id="reset" type="button">Reset</button>
+    </div>
+    <p class="keys">Keyboard: <kbd>Space</kbd> play/pause · <kbd>.</kbd> step · <kbd>R</kbd> reset</p>
+  </section>
+
+  <section class="stage">
+    <canvas id="volcano-canvas" width="720" height="440" role="img"
+      aria-label="Volcano cross-section: magma chamber filling with backlog, side vents, eruption flush, ash fall, and a lava flow of slow irreversible writes"></canvas>
+    <div class="side">
+      <div class="gauge-box">
+        <div id="status" role="status" aria-live="polite">Status: calm</div>
+        <label for="pressure-gauge">Pressure gauge</label>
+        <div id="pressure-gauge" role="meter" aria-label="Chamber pressure" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="pressure-fill"></div>
+          <span class="mark vent-mark" title="Vent threshold">vent 60%</span>
+          <span class="mark erupt-mark" title="Eruption threshold">erupt 100%</span>
+        </div>
+        <p>Current pressure: <strong id="counter-pressure">0%</strong></p>
+        <p>Downstream capacity: <strong id="counter-capacity">100%</strong> <span id="ash-note">(no ash degradation)</span></p>
+      </div>
+      <dl class="counters" aria-label="Counters">
+        <div><dt>Tick</dt><dd id="counter-tick">0</dd></div>
+        <div><dt>Completed</dt><dd id="counter-completed">0</dd></div>
+        <div><dt>Lost</dt><dd id="counter-lost">0</dd></div>
+        <div><dt>Vented (shed, counted)</dt><dd id="counter-vented">0</dd></div>
+        <div><dt>Eruptions</dt><dd id="counter-eruptions">0</dd></div>
+        <div><dt>Peak downstream rate</dt><dd id="counter-peak">0 / tick</dd></div>
+        <div><dt>Stored backlog</dt><dd id="counter-stored">0</dd></div>
+        <div><dt>Lava writes (irreversible)</dt><dd id="counter-lava">0</dd></div>
+      </dl>
+      <p id="event-log" aria-live="polite">No events yet.</p>
+    </div>
+  </section>
+
+  <section class="explain">
+    <h2>How to read it</h2>
+    <ul>
+      <li><strong>Magma chamber</strong> fills with backlog; pressure = stored volume ÷ chamber capacity.</li>
+      <li><strong>Vents</strong> open at 60% and 80% pressure, shedding a bounded, counted amount — never silently.</li>
+      <li><strong>Eruption</strong> at 100% flushes most of the chamber downstream at once; a fraction is lost, and <strong>ash fall</strong> degrades downstream capacity while it settles.</li>
+      <li><strong>Lava flow</strong> is the slow irreversible-write channel: committed work cannot be rolled back and partly clogs downstream while it cools.</li>
+      <li><strong>Steady backpressure</strong> caps admission at the drain rate; excess waits upstream and is shed (counted as lost) past an upstream cap. Same seed, same inflow — compare peak downstream rate and losses.</li>
+    </ul>
+    <p>Conservation holds in the miniature too: inflow = completed + lost + vented + stored (within rounding).</p>
+  </section>
+</main>
+<script src="volcano.js"></script>
+</body>
+</html>
